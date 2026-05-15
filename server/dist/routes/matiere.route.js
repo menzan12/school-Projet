@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const validate_1 = require("../middleware/validate");
+const zode_1 = require("../zode");
+const matiereController_1 = require("../controller/matiereController");
+const router = (0, express_1.Router)();
+router.post("/matieres", (0, validate_1.validate)(zode_1.MatiereSchema), matiereController_1.createMatiere);
+router.put("/matieres/:id", (0, validate_1.validate)(zode_1.MatiereSchema), matiereController_1.updateMatiere);
+router.delete("/matieres/:id", matiereController_1.deleteMatiere);
+router.get("/matieres", matiereController_1.getMatieres);
+router.get("/matieres/:id", matiereController_1.getMatiereById);
+exports.default = router;
